@@ -1,5 +1,22 @@
 // Minimal interactivity: mobile menu toggle and menu tab switching
 document.addEventListener('DOMContentLoaded', function(){
+  // Dark mode toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('theme');
+  if(savedTheme){
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    if(themeToggle) themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  }
+  if(themeToggle){
+    themeToggle.addEventListener('click', ()=>{
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', next);
+    });
+  }
+
   const hamburger = document.getElementById('hamburger-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const navCallBtn = document.getElementById('nav-call-btn');
@@ -9,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function(){
       const expanded = this.getAttribute('aria-expanded') === 'true';
       this.setAttribute('aria-expanded', String(!expanded));
       mobileMenu.classList.toggle('open');
+      mobileMenu.setAttribute('aria-hidden', String(expanded));
       document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
     });
 
@@ -17,6 +35,7 @@ document.addEventListener('DOMContentLoaded', function(){
       a.addEventListener('click', ()=>{
         mobileMenu.classList.remove('open');
         hamburger.setAttribute('aria-expanded','false');
+        mobileMenu.setAttribute('aria-hidden','true');
         document.body.style.overflow = '';
       })
     });
