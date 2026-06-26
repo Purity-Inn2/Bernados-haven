@@ -9,11 +9,7 @@ document.addEventListener('DOMContentLoaded', function(){
       const expanded = this.getAttribute('aria-expanded') === 'true';
       this.setAttribute('aria-expanded', String(!expanded));
       mobileMenu.classList.toggle('open');
-      if(mobileMenu.classList.contains('open')){
-        mobileMenu.style.transform = 'translateY(0)';
-      } else {
-        mobileMenu.style.transform = '';
-      }
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
     });
 
     // Close mobile menu when a link is clicked
@@ -21,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function(){
       a.addEventListener('click', ()=>{
         mobileMenu.classList.remove('open');
         hamburger.setAttribute('aria-expanded','false');
+        document.body.style.overflow = '';
       })
     });
   }
